@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>瑞金二路街道世纪卫生服务中心 · 睡眠中心公众号大屏</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>瑞金二路街道世纪卫生服务中心</h1>
+        <p>睡眠中心公众号大屏 · 呼吸机与血氧远程管理一站式入口</p>
+      </div>
+      <button id="logoutBtn" class="ghost hidden">退出登录</button>
+    </header>
+
+    <main class="container">
+      <section id="authSection" class="card">
+        <div class="tabs">
+          <button class="tab active" data-tab="login">登录</button>
+          <button class="tab" data-tab="register">注册</button>
+        </div>
+
+        <form id="loginForm" class="form active" autocomplete="off">
+          <h2>登录系统</h2>
+          <label>
+            用户名
+            <input type="text" id="loginUsername" required />
+          </label>
+          <label>
+            密码
+            <input type="password" id="loginPassword" required />
+          </label>
+          <button type="submit">登录</button>
+        </form>
+
+        <form id="registerForm" class="form" autocomplete="off">
+          <h2>申请账号</h2>
+          <label>
+            用户名
+            <input type="text" id="registerUsername" minlength="4" required />
+          </label>
+          <label>
+            密码
+            <input type="password" id="registerPassword" minlength="8" required />
+          </label>
+          <label>
+            确认密码
+            <input type="password" id="registerPasswordConfirm" minlength="8" required />
+          </label>
+          <button type="submit">提交申请</button>
+        </form>
+      </section>
+
+      <section id="dashboardSection" class="hidden">
+        <div class="notice">
+          <strong>说明：</strong>
+          这是试验版原型。生产环境建议接入统一身份认证（SSO）与密码保险箱，避免明文保存账号密码。
+        </div>
+
+        <div class="portal-grid" id="portalGrid"></div>
+      </section>
+    </main>
+
+    <template id="portalCardTemplate">
+      <article class="portal-card">
+        <h3 class="portal-name"></h3>
+        <p>
+          <span>登录网址：</span>
+          <a class="portal-url" target="_blank" rel="noopener noreferrer"></a>
+        </p>
+        <p><span>账号：</span><code class="portal-account"></code></p>
+        <p>
+          <span>密码：</span>
+          <code class="portal-password masked"></code>
+          <button class="tiny togglePwd">显示</button>
+          <button class="tiny copyPwd">复制</button>
+        </p>
+        <div class="actions">
+          <a class="go-btn" target="_blank" rel="noopener noreferrer">进入平台</a>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
